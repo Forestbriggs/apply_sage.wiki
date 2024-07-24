@@ -18,8 +18,8 @@
 returns the information about the current user that is logged in
 - Require authentication: false
 - Request
--- Method: GET
--- URL: /api/session
--- Body: none
+  - Method: GET
+  - URL: /api/session
+  - Body: none
 
 ## 
