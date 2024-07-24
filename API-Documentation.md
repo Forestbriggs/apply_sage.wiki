@@ -13,7 +13,11 @@ returns the information about the current user that is logged in
   - Body:
   ```json
   {
-    Hello: yes
+    "user": {
+      "id": 1,
+      "username": "JohnSmith",
+      "email": "john.smith@gmail.com"
+    }
   }
   ```
 
