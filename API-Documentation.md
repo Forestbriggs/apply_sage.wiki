@@ -8,7 +8,13 @@ Logs in a current user with valid credentials and returns the current user's inf
   - Endpoint: `/api/auth/login`
   - Headers:
     - Content-Type: application/json
-  - Body: `True`
+  - Body:
+    ```json
+      {
+        "credential": "john.smith@gmail.com",
+        "password": "secret password"
+      }
+    ```
 
 ### Signup
 - Request
