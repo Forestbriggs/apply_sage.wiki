@@ -37,3 +37,31 @@
 
 ### Deleting Job Applications
 - As a logged in user, I want to be able to delete job applications to keep my application board from getting cluttered
+
+## 3. Notes
+
+### Create Notes
+- As a logged in user, I want to be able to create notes on my job applications
+
+### Viewing Notes
+- As a logged in user, I want to be able to see all my notes on an application when I view the applications details
+
+### Updating Notes
+- As a logged in user, I want to be able to edit notes on an application to keep the most up to date info on file
+
+### Deleting Notes
+- As a logged in user, I want to be able to delete notes when they are no longer relevant
+
+## 4. Reminders
+
+### Create reminders
+- As a logged in user, I want to be able to create reminders for myself to follow up on jobs, interviews, etc
+
+### Viewing reminders
+- As a logged in user, I want to be able to view all of my reminders for the day on my dashboard
+
+### Updating reminders
+- As a logged in user, I want to be able to edit my reminders so that all info is up to date
+
+### Deleting reminders
+-As a logged in user, I want to be able to delete reminders when they are no longer needed
