@@ -6,6 +6,17 @@ returns the information about the current user that is logged in
   - Method: GET
   - URL: `/api/session`
   - Body: none
+- Successful Response when there is a logged in user
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+  ```json
+  {
+    Hello: yes
+  }
+  ```
+
 
 ### Signup
 - Request
