@@ -127,3 +127,27 @@ Creates a new user, logs them in as the current user, and returns the current us
         }
       }
     ```
+
+## Companies
+
+### Get all User's Companies
+
+### Get Company details by id
+
+### Create a Company
+
+### Edit a Company
+
+### Delete a Company
+
+## Job Applications
+
+### Get all User's Job Applications
+
+### Get Job Application details by id
+
+### Create a Job Application
+
+### Edit a Job Application
+
+### Delete a Job Application
