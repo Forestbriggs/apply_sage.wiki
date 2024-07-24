@@ -15,6 +15,20 @@ Logs in a current user with valid credentials and returns the current user's inf
         "password": "secret password"
       }
     ```
+  - Successful Response
+    - Status Code: 200
+    - Headers:
+      - Content-Type: application/json
+    - Body:
+      ```json
+        {
+          "user": {
+            "id": 1,
+            "username": "JohnSmith",
+            "email": "john.smith@gmail.com",
+          }
+        }
+      ```
 
 ### Signup
 - Request
