@@ -64,4 +64,4 @@
 - As a logged in user, I want to be able to edit my reminders so that all info is up to date
 
 ### Deleting reminders
--As a logged in user, I want to be able to delete reminders when they are no longer needed
+- As a logged in user, I want to be able to delete reminders when they are no longer needed
