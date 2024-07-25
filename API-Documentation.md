@@ -209,6 +209,18 @@ Creates and returns a new company
       }
     ```
 - Successful Response
+  - Body:
+    ```json
+      {
+        "id": 1,
+        "user_id": 1,
+        "name": "Company Name",
+        "description": "Company Description",
+        "website": "Company website URL",
+        "created_at": "11-28-2024 11:30:27",
+        "updated_at": "11-28-2024 11:30:27",
+      }
+    ```
 
 
 ### Edit a Company
