@@ -131,10 +131,85 @@ Creates a new user, logs them in as the current user, and returns the current us
 ## Companies
 
 ### Get all User's Companies
+Returns all Companies created by User.
+- Require Auth: true
+- Request
+  - Method: GET
+  - URL: /api/companies
+  - Body: none
+- Successful Response
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+    ```json
+      {
+        "Companies": [
+          {
+            "id": 1,
+            "user_id": 1,
+            "name": "Company Name",
+            "description": "Company Description",
+            "website": "Company website url",
+            "created_at": "11-19-2024 12:40:36",
+            "updated_at": "11-30-24 16:20:28",
+          }
+        ]
+      }
+    ```
 
 ### Get Company details by id
+Returns the details of a company specifed by its id
+- Require Auth: true
+- Request
+  - Method: GET
+  - URL: /api/companies/<int:company_id>
+- Successful Response
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+    ```json
+      {
+        "id": 1,
+        "user_id": 1,
+        "name": "Company Name",
+        "description": "Company Description",
+        "website": "Company website url",
+        "created_at": "11-19-2024 12:40:36",
+        "updated_at": "11-30-24 16:20:28",
+      }
+    ```
+- Error response: Couldn't find a Company with the specified id
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+    ```json
+      {
+        "message": "Company couldn't be found",
+      }
+    ```
+           
 
 ### Create a Company
+Creates and returns a new company
+- Require Auth: true
+- Request
+  - Method: POST
+  - URL: /api/companies
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+    ```json
+      {
+        "name": "Company Name",
+        "description": "Compnay Description",
+        "website": "Company website url",
+      }
+    ```
+- Successful Response
+
 
 ### Edit a Company
 
@@ -144,9 +219,68 @@ Creates a new user, logs them in as the current user, and returns the current us
 
 ### Get all User's Job Applications
 
+ - Body:
+    ```json
+      {
+        "JobApplications": [
+          {
+            "id": 1,
+            "user_id": 1,
+            "company_id": 1,
+            "category_id": 1,
+            "status_id": 1,
+            "title": "Job title",
+            "location": "Job location",
+            "salary_min": 80000,
+            "salary_max": 100000,
+            "resume": "resume url",
+            "cover_letter": "cover letter URL,
+            "applied_date": "11-19-2024",
+            "interview_date": "11-30-2024",
+            "created_at": "11-19-2024 12:40:36",
+            "updated_at": "11-30-24 16:20:28",
+          }
+        ]
+      }
+    ```
+
 ### Get Job Application details by id
 
+ - Body:
+    ```json
+      {
+        "id": 1,
+        "user_id": 1,
+        "company_id": 1,
+        "category_id": 1,
+        "status_id": 1,
+        "title": "Job Title",
+        "location": "Job location",
+        "salary_min": 80000,
+        "salary_max": 100000,
+        "resume": "resume url",
+        "cover_letter": "cover letter URL,
+        "applied_date": "11-19-2024",
+        "interview_date": "11-30-2024",
+        "created_at": "11-19-2024 12:40:36",
+        "updated_at": "11-30-24 16:20:28",
+      }
+    ```
+
 ### Create a Job Application
+
+  - Body:
+    ```json
+      {
+        "title": "Fullstack Engineer",
+        "location": "Remote",
+        "salary_min": 80000,
+        "salary_max": 100000,
+        "resume": "resume url",
+        "cover_letter": "cover letter url",
+        "applied_date": "11-20-2024"
+      }
+    ```
 
 ### Edit a Job Application
 
