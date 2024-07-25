@@ -2,7 +2,7 @@
 
 ### Login
 Logs in a current user with valid credentials and returns the current user's information
-- Require Auth: false
+- Require Authentication: false
 - Request
   - Method: POST
   - Endpoint: `/api/auth/login`
@@ -57,7 +57,7 @@ Logs in a current user with valid credentials and returns the current user's inf
 
 ### Signup
 Creates a new user, logs them in as the current user, and returns the current user's information
-- Require Auth: false
+- Require Authentication: false
 - Request
   - Method: POST
   - Endpoint: `/api/auth/signup`
@@ -132,7 +132,7 @@ Creates a new user, logs them in as the current user, and returns the current us
 
 ### Get all User's Companies
 Returns all Companies created by User.
-- Require Auth: true
+- Require Authentication: true
 - Request
   - Method: GET
   - URL: `/api/companies`
@@ -160,7 +160,7 @@ Returns all Companies created by User.
 
 ### Get Company details by id
 Returns the details of a company specifed by its id
-- Require Auth: true
+- Require Authentication: true
 - Request
   - Method: GET
   - URL: `/api/companies/<int:company_id>`
@@ -194,7 +194,7 @@ Returns the details of a company specifed by its id
 
 ### Create a Company
 Creates and returns a new company
-- Require Auth: true
+- Require Authentication: true
 - Request
   - Method: POST
   - URL: `/api/companies`
@@ -231,12 +231,103 @@ Creates and returns a new company
     - Body:
       ```json
         {
+          "message": "Bad Request",
+          "errors": {
+            "name": "Name must be 100 characters or less",
+            "description": "Description must be 1500 characters or less",
+            "website": "Website must be a valid URL"
+          }
         }
       ```
 
 ### Edit a Company
+Updates and returns an existing Company
+- Require Authentication: True
+- Require proper authorization: Company must belong to current user
+- Request
+  - Method: PUT
+  - URL: `/api/companies/<int:company_id>`
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+    ```json
+      {
+        "name": "Company Name",
+        "description": "Company Description",
+        "website": "Company website URL",
+      }
+    ```  
+  - Successful Response
+    - Status Code: 200
+    - Headers:
+      - Content-Type: application/json
+    - Body:
+  - Body:
+    ```json
+      {
+        "id": 1,
+        "user_id": 1,
+        "name": "Company Name",
+        "description": "Company Description",
+        "website": "Company website URL",
+        "created_at": "11-28-2024 11:30:27",
+        "updated_at": "11-30-2024 12:40:17",
+      }
+    ```
+  - Error Response: Body validation error
+    - Status Code: 400
+    - Headers:
+      - Content-Type: application/json
+    - Body:
+      ```json
+        {
+          "message": "Bad Request",
+          "errors": {
+            "name": "Name must be 100 characters or less",
+            "description": "Description must be 1500 characters or less",
+            "website": "Website must be a valid URL"
+          }
+        }
+      ```
+ - Error Response: Couldn't find a Company with the specified id
+   - Status Code: 404
+   - Headers:
+     - Content-Type: application/json
+   - Body:
+     ```json
+       {
+         "message": "Company couldn't be found"
+       }
+     ``` 
 
 ### Delete a Company
+Deletes an existing Company
+- Require Authentication: true
+- Require proper authorization: Company must belong to the current user
+- Request
+  - Method: DELETE
+  - URL: `/api/companies/<int:company_id>`
+  - Body: none
+- Successful Response
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+    ```json
+      {
+        "message": "Successfully deleted"
+      }
+    ```
+- Error Response: Couldn't find a Company with specified id
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+    ```json
+      {
+        "message": "Company couldn't be found"
+      }
+    ```
 
 ## Job Applications
 
