@@ -209,6 +209,9 @@ Creates and returns a new company
       }
     ```
 - Successful Response
+  - Status Code: 201
+  - Headers:
+    - Content-Type: application/json
   - Body:
     ```json
       {
@@ -221,6 +224,15 @@ Creates and returns a new company
         "updated_at": "11-28-2024 11:30:27",
       }
     ```
+  - Error Response: Body validation errors
+    - Status Code: 400
+    - Headers:
+      - Content-Type: application/json
+    - Body:
+      ```json
+        {
+        }
+      ```
 
 ### Edit a Company
 
