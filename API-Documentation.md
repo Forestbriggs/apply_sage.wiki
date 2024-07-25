@@ -150,7 +150,7 @@ Returns all Companies created by User.
             "user_id": 1,
             "name": "Company Name",
             "description": "Company Description",
-            "website": "Company website url",
+            "website": "Company website URL",
             "created_at": "11-19-2024 12:40:36",
             "updated_at": "11-30-24 16:20:28",
           }
@@ -204,8 +204,8 @@ Creates and returns a new company
     ```json
       {
         "name": "Company Name",
-        "description": "Compnay Description",
-        "website": "Company website url",
+        "description": "Company Description",
+        "website": "Company website URL",
       }
     ```
 - Successful Response
@@ -233,8 +233,8 @@ Creates and returns a new company
             "location": "Job location",
             "salary_min": 80000,
             "salary_max": 100000,
-            "resume": "resume url",
-            "cover_letter": "cover letter URL,
+            "resume": "resume URL",
+            "cover_letter": "cover letter URL",
             "applied_date": "11-19-2024",
             "interview_date": "11-30-2024",
             "created_at": "11-19-2024 12:40:36",
@@ -258,8 +258,8 @@ Creates and returns a new company
         "location": "Job location",
         "salary_min": 80000,
         "salary_max": 100000,
-        "resume": "resume url",
-        "cover_letter": "cover letter URL,
+        "resume": "resume URL",
+        "cover_letter": "cover letter URL",
         "applied_date": "11-19-2024",
         "interview_date": "11-30-2024",
         "created_at": "11-19-2024 12:40:36",
