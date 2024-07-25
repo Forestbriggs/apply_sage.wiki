@@ -135,7 +135,7 @@ Returns all Companies created by User.
 - Require Auth: true
 - Request
   - Method: GET
-  - URL: /api/companies
+  - URL: `/api/companies`
   - Body: none
 - Successful Response
   - Status Code: 200
@@ -163,7 +163,7 @@ Returns the details of a company specifed by its id
 - Require Auth: true
 - Request
   - Method: GET
-  - URL: /api/companies/<int:company_id>
+  - URL: `/api/companies/<int:company_id>`
 - Successful Response
   - Status Code: 200
   - Headers:
@@ -197,7 +197,7 @@ Creates and returns a new company
 - Require Auth: true
 - Request
   - Method: POST
-  - URL: /api/companies
+  - URL: `/api/companies`
   - Headers:
     - Content-Type: application/json
   - Body:
@@ -221,7 +221,6 @@ Creates and returns a new company
         "updated_at": "11-28-2024 11:30:27",
       }
     ```
-
 
 ### Edit a Company
 
