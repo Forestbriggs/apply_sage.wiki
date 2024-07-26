@@ -152,7 +152,7 @@ Returns all Companies created by User.
             "description": "Company Description",
             "website": "Company website URL",
             "created_at": "11-19-2024 12:40:36",
-            "updated_at": "11-30-24 16:20:28",
+            "updated_at": "11-30-2024 16:20:28",
           }
         ]
       }
@@ -177,7 +177,7 @@ Returns the details of a company specifed by its id
         "description": "Company Description",
         "website": "Company website url",
         "created_at": "11-19-2024 12:40:36",
-        "updated_at": "11-30-24 16:20:28",
+        "updated_at": "11-30-2024 16:20:28",
       }
     ```
 - Error response: Couldn't find a Company with the specified id
@@ -332,8 +332,18 @@ Deletes an existing Company
 ## Job Applications
 
 ### Get all User's Job Applications
+Returns all Job Applications created by user.
+- Require Authentication: true
+- Request
+  - Method: GET
+  - URL: `/api/applications`
+  - Body: none
 
- - Body:
+- Successful Response
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
     ```json
       {
         "JobApplications": [
@@ -352,37 +362,61 @@ Deletes an existing Company
             "applied_date": "11-19-2024",
             "interview_date": "11-30-2024",
             "created_at": "11-19-2024 12:40:36",
-            "updated_at": "11-30-24 16:20:28",
+            "updated_at": "11-30-2024 16:20:28",
           }
         ]
       }
     ```
-
 ### Get Job Application details by id
-
- - Body:
+Returns the details of a Job Application by its id.
+- Require Authentication: true
+- Request
+  - Method: GET
+  - URL: `/api/applications/<int:application_id>`
+  - Body: none
+- Successful Response
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+     ```json
+       {
+         "id": 1,
+         "user_id": 1,
+         "company_id": 1,
+         "category_id": 1,
+         "status_id": 1,
+         "title": "Job Title",
+         "location": "Job location",
+         "salary_min": 80000,
+         "salary_max": 100000,
+         "resume": "resume URL",
+         "cover_letter": "cover letter URL",
+         "applied_date": "11-19-2024",
+         "interview_date": "11-30-2024",
+         "created_at": "11-19-2024 12:40:36",
+         "updated_at": "11-30-2024 16:20:28",
+       }
+    ```
+- Error Response: Couldn't find a Job Application with the specified id
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
     ```json
       {
-        "id": 1,
-        "user_id": 1,
-        "company_id": 1,
-        "category_id": 1,
-        "status_id": 1,
-        "title": "Job Title",
-        "location": "Job location",
-        "salary_min": 80000,
-        "salary_max": 100000,
-        "resume": "resume URL",
-        "cover_letter": "cover letter URL",
-        "applied_date": "11-19-2024",
-        "interview_date": "11-30-2024",
-        "created_at": "11-19-2024 12:40:36",
-        "updated_at": "11-30-24 16:20:28",
+        "message": "Job application couldn't be found",
       }
     ```
 
 ### Create a Job Application
-
+Creates and returns a new Job Application
+- Require Authentication: true
+- Request
+  - Method: POST
+  - URL: `/api/applications`
+  - Headers:
+    - Content-Type: application/json
   - Body:
     ```json
       {
@@ -395,7 +429,152 @@ Deletes an existing Company
         "applied_date": "11-20-2024"
       }
     ```
+- Successful Response
+  - Status Code: 201
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+     ```json
+       {
+         "id": 1,
+         "user_id": 1,
+         "company_id": 1,
+         "category_id": 1,
+         "status_id": 1,
+         "title": "Job Title",
+         "location": "Job location",
+         "salary_min": 80000,
+         "salary_max": 100000,
+         "resume": "resume URL",
+         "cover_letter": "cover letter URL",
+         "applied_date": "11-19-2024",
+         "interview_date": null,
+         "created_at": "11-20-2024 12:40:36",
+         "updated_at": "11-20-2024 12:40:36",
+       }
+    ``` 
+- Error Response: Body validation errors
+  - Status Code: 400
+  - Headers:
+    - Content-Type: application/json
+  - Body
+    ```json
+      {
+        "message": "Bad Request",
+        "errors": {
+            "title": "Title must be 100 characters or less",
+            "location": "Location must be 100 characters or less",
+            "salary_min": "Salary min must be greater than 0",
+            "salary_max": "Salary max must be greater than minimum salary",
+            "resume": "Resume URL must be a valid URL",
+            "cover_letter": "Cover letter URL must be a valid URL",
+            "applied_date": "Applied date must be a valid date"
+        }
+      }
+    ```
 
 ### Edit a Job Application
+Updates and returns a new Job Application
+- Require Authentication: true
+- Require proper authorization: Job application must belong to the current user
+- Request
+  - Method: PUT
+  - URL: `/api/applications/<int:application_id>`
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+    ```json
+      {
+        "title": "Fullstack Engineer",
+        "location": "Remote",
+        "salary_min": 80000,
+        "salary_max": 100000,
+        "resume": "resume url",
+        "cover_letter": "cover letter url",
+        "applied_date": "11-20-2024"
+      }
+    ```
+- Successful Response
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+     ```json
+       {
+         "id": 1,
+         "user_id": 1,
+         "company_id": 1,
+         "category_id": 1,
+         "status_id": 1,
+         "title": "Job Title",
+         "location": "Job location",
+         "salary_min": 80000,
+         "salary_max": 100000,
+         "resume": "resume URL",
+         "cover_letter": "cover letter URL",
+         "applied_date": "11-19-2024",
+         "interview_date": null,
+         "created_at": "11-20-2024 12:40:36",
+         "updated_at": "11-27-2024 14:37:18",
+       }
+    ``` 
+- Error Response: Body validation errors
+  - Status Code: 400
+  - Headers:
+    - Content-Type: application/json
+  - Body
+    ```json
+      {
+        "message": "Bad Request",
+        "errors": {
+            "title": "Title must be 100 characters or less",
+            "location": "Location must be 100 characters or less",
+            "salary_min": "Salary min must be greater than 0",
+            "salary_max": "Salary max must be greater than minimum salary",
+            "resume": "Resume URL must be a valid URL",
+            "cover_letter": "Cover letter URL must be a valid URL",
+            "applied_date": "Applied date must be a valid date"
+        }
+      }
+    ```
+- Error Response: Couldn't find a Job Application with the specified id
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+    ```json
+      {
+        "message": "Job application couldn't be found",
+      }
+    ```
 
 ### Delete a Job Application
+Deletes an existing Job Application
+- Require Authentication: true
+- Require proper authorization: Job application must belong to the current user
+- Request
+  - Method: DELETE
+  - URL: `/api/applications/<int:application_id>`
+  - Headers:
+    - Content-Type: application/json
+  - Body: none
+- Successful Response
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+    ```json
+      {
+        "message": "Successfully deleted"
+      }
+    ```
+- Error Response: Couldn't find a Job Application with specified id
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+    ```json
+      {
+        "message": "Job application couldn't be found"
+      }
+    ```
