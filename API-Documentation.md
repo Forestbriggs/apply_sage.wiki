@@ -149,7 +149,6 @@ Returns all Companies created by User.
             "id": 1,
             "user_id": 1,
             "name": "Company Name",
-            "description": "Company Description",
             "website": "Company website URL",
             "created_at": "11-19-2024 12:40:36",
             "updated_at": "11-30-2024 16:20:28",
@@ -174,8 +173,7 @@ Returns the details of a company specifed by its id
         "id": 1,
         "user_id": 1,
         "name": "Company Name",
-        "description": "Company Description",
-        "website": "Company website url",
+        "website": "Company website URL",
         "created_at": "11-19-2024 12:40:36",
         "updated_at": "11-30-2024 16:20:28",
       }
@@ -204,7 +202,6 @@ Creates and returns a new company
     ```json
       {
         "name": "Company Name",
-        "description": "Company Description",
         "website": "Company website URL",
       }
     ```
@@ -218,7 +215,6 @@ Creates and returns a new company
         "id": 1,
         "user_id": 1,
         "name": "Company Name",
-        "description": "Company Description",
         "website": "Company website URL",
         "created_at": "11-28-2024 11:30:27",
         "updated_at": "11-28-2024 11:30:27",
@@ -234,7 +230,6 @@ Creates and returns a new company
           "message": "Bad Request",
           "errors": {
             "name": "Name must be 100 characters or less",
-            "description": "Description must be 1500 characters or less",
             "website": "Website must be a valid URL"
           }
         }
@@ -253,7 +248,6 @@ Updates and returns an existing Company
     ```json
       {
         "name": "Company Name",
-        "description": "Company Description",
         "website": "Company website URL",
       }
     ```  
@@ -268,7 +262,6 @@ Updates and returns an existing Company
         "id": 1,
         "user_id": 1,
         "name": "Company Name",
-        "description": "Company Description",
         "website": "Company website URL",
         "created_at": "11-28-2024 11:30:27",
         "updated_at": "11-30-2024 12:40:17",
@@ -284,7 +277,6 @@ Updates and returns an existing Company
           "message": "Bad Request",
           "errors": {
             "name": "Name must be 100 characters or less",
-            "description": "Description must be 1500 characters or less",
             "website": "Website must be a valid URL"
           }
         }
