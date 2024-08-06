@@ -148,6 +148,11 @@ Returns all Companies created by User.
           {
             "id": 1,
             "user_id": 1,
+            "user": {
+              "id": 1,
+              "email": john.smith@gmail.com,
+              "username": JohnSmith
+            },
             "name": "Company Name",
             "website": "Company website URL",
             "created_at": "11-19-2024 12:40:36",
@@ -172,6 +177,11 @@ Returns the details of a company specifed by its id
       {
         "id": 1,
         "user_id": 1,
+        "user": {
+          "id": 1,
+          "email": john.smith@gmail.com,
+          "username": JohnSmith
+        },
         "name": "Company Name",
         "website": "Company website URL",
         "created_at": "11-19-2024 12:40:36",
@@ -214,6 +224,11 @@ Creates and returns a new company
       {
         "id": 1,
         "user_id": 1,
+        "user": {
+          "id": 1,
+          "email": john.smith@gmail.com,
+          "username": JohnSmith
+        },
         "name": "Company Name",
         "website": "Company website URL",
         "created_at": "11-28-2024 11:30:27",
@@ -261,6 +276,11 @@ Updates and returns an existing Company
       {
         "id": 1,
         "user_id": 1,
+        "user": {
+          "id": 1,
+          "email": john.smith@gmail.com,
+          "username": JohnSmith
+        },
         "name": "Company Name",
         "website": "Company website URL",
         "created_at": "11-28-2024 11:30:27",
